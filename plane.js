@@ -266,32 +266,6 @@ const discount_codes = [
   { code: "plen", discount: 0.25 },
 ];
 
-let cart = [];
-let total = 0;
-
-function add_cart(thing) {
-  for (let y = 0; i < planes.length; i++)
-    if ((planes[i].item = thing)) {
-      cart.push(planes[i].model, planes[i].item);
-      total = total + planes[i].price;
-    }
-}
-
-function subtract_cart(thing) {
-  for (let y = 0; i < cart.length; i++)
-    if ((cart[i].item = thing)) {
-      cart.pop(cart[i]);
-      total = total - planes[i].price;
-    }
-}
-
-function apply_discount(code_input) {
-  for (let i = 0; i < discount_codes.length; i++) {}
-  if ((code_input = discount_codes[i].code)) {
-    total = total * discount_codes[i].discount;
-  }
-}
-
 function filter(filter_by) {
   const results = planes.filter((item) => item.category === filter_by);
 }
@@ -326,6 +300,57 @@ for (let i = 0; i < planes.length; i++) {
   inject(planes[i], anchorId);
 }
 
+let cart = [];
+let total = 0;
+
+function add_cart(itemId) {
+  for (let i = 0; i < planes.length; i++) {
+    if (planes[i].item === itemId) {
+      let found = false;
+      for (let j = 0; j < cart.length; j++) {
+        if (cart[j].plane.item === itemId) {
+          cart[j].count = cart[j].count + 1;
+          found = true;
+          break;
+        }
+      }
+      if (!found) {
+        cart.push({
+          plane: planes[i],
+          count: 1,
+        });
+      }
+      total = total + planes[i].price;
+      renderCart();
+      break;
+    }
+  }
+}
+
+function subtract_cart(itemId) {
+  for (let i = 0; i < cart.length; i++) {
+    if (cart[i].plane.item === itemId) {
+      total = total - cart[i].plane.price;
+      cart[i].count = cart[i].count - 1;
+      if (cart[i].count <= 0) {
+        cart.splice(i, 1);
+      }
+      renderCart();
+      break;
+    }
+  }
+}
+
+function apply_discount(code_input) {
+  for (let i = 0; i < discount_codes.length; i++) {
+    if (code_input === discount_codes[i].code) {
+      total = total * discount_codes[i].discount;
+      renderCart();
+      break;
+    }
+  }
+}
+
 function inject(item, anchorId = "") {
   const container = document.querySelector(".container");
   const idAttr = anchorId ? ` id="${anchorId}"` : "";
@@ -334,15 +359,71 @@ function inject(item, anchorId = "") {
     "beforeend",
     `<div class="card"${idAttr}>
       <h2 class="card-header">${item.model}</h2>
-      <img src="${item.image}" alt="${item.model}" />
+      <img src="${item.image}" alt="" />
       <p class="desc">${item.description}</p>
-      <button>
-        <span>ADD TO CART</span>
-      </button>
+      <button class="add-btn" data-id="${item.item}"><span>ADD TO CART</span></button>
       <p class="price">${formatPrice(item.price)}</p>
     </div>`,
   );
 }
+
+function renderCart() {
+  const cartContainer = document.getElementById("cart-container");
+  const cartTotalEl = document.getElementById("cart-total");
+  cartContainer.innerHTML = "";
+
+  for (let i = 0; i < cart.length; i++) {
+    const entry = cart[i];
+    const plane = entry.plane;
+
+    cartContainer.insertAdjacentHTML(
+      "beforeend",
+      `<div class="card" id="cart-card-${plane.item}">
+        <h2 class="card-header">${plane.model}</h2>
+        <img src="${plane.image}" alt="" />
+        <p class="desc">${plane.description}</p>
+        <div class="cart-controls">
+          <button class="minus-btn" data-id="${plane.item}"><span>-</span></button>
+          <span class="cart-count">${entry.count}</span>
+          <button class="plus-btn" data-id="${plane.item}"><span>+</span></button>
+        </div>
+        <p class="price">${formatPrice(plane.price * entry.count)}</p>
+      </div>`,
+    );
+  }
+
+  cartTotalEl.textContent = formatPrice(total);
+
+  const plusButtons = cartContainer.querySelectorAll(".plus-btn");
+  for (let i = 0; i < plusButtons.length; i++) {
+    plusButtons[i].addEventListener("click", function () {
+      const id = Number(plusButtons[i].getAttribute("data-id"));
+      add_cart(id);
+    });
+  }
+
+  const minusButtons = cartContainer.querySelectorAll(".minus-btn");
+  for (let i = 0; i < minusButtons.length; i++) {
+    minusButtons[i].addEventListener("click", function () {
+      const id = Number(minusButtons[i].getAttribute("data-id"));
+      subtract_cart(id);
+    });
+  }
+}
+
+const addButtons = document.querySelectorAll(".add-btn");
+for (let i = 0; i < addButtons.length; i++) {
+  addButtons[i].addEventListener("click", function () {
+    const id = Number(addButtons[i].getAttribute("data-id"));
+    add_cart(id);
+  });
+}
+
+const viewCartBtn = document.getElementById("view-cart-btn");
+viewCartBtn.addEventListener("click", function () {
+  const cartSection = document.getElementById("cart-section");
+  cartSection.scrollIntoView({ behavior: "smooth" });
+});
 
 for (let i = 0; i < planes.length; i++) {
   inject(planes[i], i);

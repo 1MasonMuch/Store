@@ -296,3 +296,33 @@ button:before {
   opacity: 1;
 }
 }
+
+
+.cart-section {
+  padding: 4rem 1rem;
+  background-color: #000;
+  color: #fff;
+}
+
+.cart-section > h2 {
+  font-size: 8rem;
+  color: #fff;
+  padding: 0 1rem;
+}
+
+.cart-controls {
+  grid-column: 1;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.cart-count {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.card:hover .cart-count {
+  color: #000;
+}
