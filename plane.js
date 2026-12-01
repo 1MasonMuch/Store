@@ -384,7 +384,7 @@ function renderCart() {
         <p class="desc">${plane.description}</p>
         <div class="cart-controls">
           <button class="minus-btn" data-id="${plane.item}"><span>-</span></button>
-          <span class="cart-count">${entry.count}</span>
+          <p class="cart-count">${entry.count}</p>
           <button class="plus-btn" data-id="${plane.item}"><span>+</span></button>
         </div>
         <p class="price">${formatPrice(plane.price * entry.count)}</p>
@@ -428,8 +428,3 @@ viewCartBtn.addEventListener("click", function () {
 for (let i = 0; i < planes.length; i++) {
   inject(planes[i], i);
 }
-
-btn.addEventListener("click", function () {
-  x++;
-  rgb();
-});

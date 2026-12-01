@@ -326,3 +326,73 @@ button:before {
 .card:hover .cart-count {
   color: #000;
 }
+
+header .cart {
+  position: static;
+  transform: none;
+}
+
+.cart-section {
+  padding: 4rem 1rem;
+  background-color: #000;
+  color: #fff;
+}
+
+.cart-section > h2 {
+  font-size: 8rem;
+  color: #fff;
+  padding: 0 1rem;
+}
+
+.cart-controls {
+  grid-column: 1;
+  grid-row: 3;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.cart-controls .plus-btn span,
+.cart-controls .minus-btn span {
+  font-size: 2.8rem;
+  line-height: 1;
+}
+
+.card:hover .cart-controls .plus-btn:hover,
+.cart-controls .plus-btn:hover {
+  background-color: #16a34a;
+  color: #fff;
+}
+
+.card:hover .cart-controls .plus-btn:hover::before,
+.cart-controls .plus-btn:hover::before {
+  background: #16a34a;
+  opacity: 1;
+  left: 0;
+  right: 0;
+}
+
+.card:hover .cart-controls .minus-btn:hover,
+.cart-controls .minus-btn:hover {
+  background-color: #dc2626;
+  color: #fff;
+}
+
+.card:hover .cart-controls .minus-btn:hover::before,
+.cart-controls .minus-btn:hover::before {
+  background: #dc2626;
+  opacity: 1;
+  left: 0;
+  right: 0;
+}
+
+.cart-count {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0;
+}
+
+.card:hover .cart-count {
+  color: #000;
+}
