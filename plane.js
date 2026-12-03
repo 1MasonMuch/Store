@@ -67,7 +67,7 @@ const planes = [
       "An extra-long range narrowbody designed to open up unprecedented direct trans-Atlantic city pairs. It features a permanent rear center fuel tank for extended reach.",
   },
   {
-    item: 11,
+    item: 7,
     model: "A330-800neo",
     manufacturer: "Airbus",
     price: 259900000,
@@ -78,7 +78,7 @@ const planes = [
       "A lower-capacity, ultra-long-range variant of the popular A330neo widebody family. It shares high commonality with its larger sibling while servicing niche long-haul routes.",
   },
   {
-    item: 12,
+    item: 8,
     model: "A330-900neo",
     manufacturer: "Airbus",
     price: 296400000,
@@ -89,7 +89,7 @@ const planes = [
       "A modern widebody featuring Rolls-Royce Trent 7000 engines and aerodynamic enhancements. It provides highly efficient transcontinental and intercontinental transport.",
   },
   {
-    item: 13,
+    item: 9,
     model: "A350-900",
     manufacturer: "Airbus",
     price: 317400000,
@@ -100,7 +100,7 @@ const planes = [
       "A modern composite-material widebody built for ultra-long-haul operational efficiency. Its distinct curved cockpit windows and quiet cabin make it a passenger favorite.",
   },
   {
-    item: 14,
+    item: 10,
     model: "A350-1000",
     manufacturer: "Airbus",
     price: 366500000,
@@ -111,7 +111,7 @@ const planes = [
       "The largest variant of the A350 family, offering high passenger capacity on global trunk routes. It features powerful Trent XWB-97 engines and a six-wheel main landing gear.",
   },
   {
-    item: 20,
+    item: 11,
     model: "A330-200F",
     manufacturer: "Airbus",
     price: 241700000,
@@ -124,7 +124,7 @@ const planes = [
 
   // --- BOEING ---
   {
-    item: 7,
+    item: 12,
     model: "737 MAX 7",
     manufacturer: "Boeing",
     price: 99700000,
@@ -135,7 +135,7 @@ const planes = [
       "The smallest variant in Boeing's 737 MAX family, tailored for low-density, long-range regional routes. It offers improved efficiency over legacy 737 models.",
   },
   {
-    item: 8,
+    item: 13,
     model: "737 MAX 8",
     manufacturer: "Boeing",
     price: 121600000,
@@ -146,7 +146,7 @@ const planes = [
       "The core workhorse of Boeing's single-aisle fleet, competing directly with the A320neo. It incorporates advanced CFM LEAP-1B engines and distinctive split-tip winglets.",
   },
   {
-    item: 9,
+    item: 14,
     model: "737 MAX 9",
     manufacturer: "Boeing",
     price: 128900000,
@@ -157,7 +157,7 @@ const planes = [
       "A larger-capacity variant of the 737 MAX series built for higher-density domestic routes. It provides airlines with increased seating capacity and lower per-seat operating costs.",
   },
   {
-    item: 10,
+    item: 15,
     model: "737 MAX 10",
     manufacturer: "Boeing",
     price: 134900000,
@@ -168,7 +168,7 @@ const planes = [
       "The largest single-aisle aircraft produced by Boeing, stretching capacity to match competitive large narrowbodies. It features a modified semi-levered landing gear design.",
   },
   {
-    item: 15,
+    item: 16,
     model: "787-8 Dreamliner",
     manufacturer: "Boeing",
     price: 248300000,
@@ -179,7 +179,7 @@ const planes = [
       "The baseline model of Boeing's revolutionary composite-body long-haul family. It pioneered point-to-point global travel with exceptional fuel economy and cabin pressure comfort.",
   },
   {
-    item: 16,
+    item: 17,
     model: "787-9 Dreamliner",
     manufacturer: "Boeing",
     price: 292500000,
@@ -190,7 +190,7 @@ const planes = [
       "A stretched, highly versatile variant of the Dreamliner series used extensively by international carriers. It balances long range with large payload flexibility.",
   },
   {
-    item: 17,
+    item: 18,
     model: "787-10 Dreamliner",
     manufacturer: "Boeing",
     price: 338400000,
@@ -201,7 +201,7 @@ const planes = [
       "The largest member of the 787 family, optimized for high-density regional and medium-haul widebody routes. It maximizes passenger volume while retaining high composite fuel efficiency.",
   },
   {
-    item: 18,
+    item: 19,
     model: "777-8X",
     manufacturer: "Boeing",
     price: 410200000,
@@ -212,7 +212,7 @@ const planes = [
       "An ultra-long-range widebody designed to connect virtually any two cities on Earth non-stop. It incorporates folding wingtips to fit standard airport gates.",
   },
   {
-    item: 19,
+    item: 20,
     model: "777-9X",
     manufacturer: "Boeing",
     price: 442200000,
@@ -311,6 +311,7 @@ function add_cart(itemId) {
         if (cart[j].plane.item === itemId) {
           cart[j].count = cart[j].count + 1;
           found = true;
+          console.log(planes[i].model);
           break;
         }
       }
@@ -426,10 +427,11 @@ viewCartBtn.addEventListener("click", function () {
 });
 
 for (let i = 0; i < planes.length; i++) {
-  inject(planes[i], i);
+  inject(planes[i]);
 }
 
-btn.addEventListener("click", function () {
-  x++;
-  rgb();
-});
+// Increase limit for a single EventEmitter instance
+emitter.setMaxListeners(25);
+
+// Or increase the default limit globally (use sparingly)
+require("events").EventEmitter.defaultMaxListeners = 25;
